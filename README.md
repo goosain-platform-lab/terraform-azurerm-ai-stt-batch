@@ -11,7 +11,8 @@ It plugs into the real-time module [terraform-azurerm-ai-stt](https://github.com
 - **Event-driven design:** one Service Bus queue per pipeline stage, processed by an isolated .NET Function App.
 - **Module composition:** plugs into the real-time module's `shared_services` output and can share its App Service plan. Its input contract is enforced with cross-variable validation.
 - **Secretless by default:** identity-based Functions host storage and Service Bus trigger, Entra-only SQL, and Speech reads the audio with its own managed identity.
-- **CI quality gates:** `terraform validate` runs against the real-time module at its released tag, plus tflint and Checkov.
+- **CI quality gates:** `terraform validate` runs against the real-time module at its released tag, plus tflint.
+- **Security gate:** CodeQL (workflows), Trivy (configuration) and dependency review on every pull request: one that introduces a high or critical finding can't merge, and only `main` deploys.
 
 **Status:** validated in CI; not deployed, to avoid running costs.
 
